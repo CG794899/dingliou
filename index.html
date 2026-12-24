@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>DingLiou网安 - 北财神与陈澈的两人网络安全小队</title>
+<meta name='description' content='DingLiou网安（DingLiou 网安）是北财神、陈澈两个人组建的网络安全小队，2026 年春组队。日常打 CTF、刷靶场、复现漏洞、写自研工具和 writeup。QQ 群 775307758。'>
+<meta name='keywords' content='DingLiou网安,DingLiou,DingLiou 网安,dingliou,网安小队,CTF战队,北财神,陈澈,渗透测试,内网渗透,靶场,writeup,漏洞复现,网络安全'>
+<meta name='author' content='北财神, 陈澈'>
+<meta name='robots' content='index,follow'>
+<link rel='canonical' href='https://cg794899.github.io/dingliou/'>
+<meta property='og:site_name' content='DingLiou网安'>
+<meta property='og:title' content='DingLiou网安 - 北财神与陈澈的两人网络安全小队'>
+<meta property='og:description' content='两个人，一支队。打 CTF、刷靶场、复现漏洞、写工具和 writeup。'>
+<meta property='og:url' content='https://cg794899.github.io/dingliou/'>
+<meta property='og:type' content='website'>
+<style>
+:root{--bg:#04060a;--txt:#e6f1ea;--dim:#8a9b95;--dim2:#5d6c68;--neon:#3dffa2;--cyan:#25d0e8;--line:rgba(255,255,255,.08);--mono:ui-monospace,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);line-height:1.75;font-family:sans-serif;
+background-image:radial-gradient(720px 420px at 80% -10%,rgba(61,255,162,.14),transparent 62%),radial-gradient(620px 400px at 0% 30%,rgba(37,208,232,.1),transparent 65%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--neon);font-family:var(--mono);
+background:linear-gradient(145deg,rgba(61,255,162,.2),rgba(37,208,232,.1));border:1px solid rgba(61,255,162,.4)}
+header nav{font-size:13.5px;color:var(--dim);display:flex;gap:16px}
+header nav a:hover{color:var(--neon)}
+section{padding:44px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;color:var(--neon);text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(32px,6.2vw,56px);line-height:1.14;font-weight:900;letter-spacing:-.02em}
+h1 b{background:linear-gradient(96deg,#d6ffea,#3dffa2 52%,#25d0e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(20px,3.2vw,27px);font-weight:900;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--cyan)}
+p{color:var(--dim);font-size:15px}
+p+p{margin-top:10px}
+.lead{margin-top:18px;font-size:15.5px;max-width:640px}
+.lead b{color:var(--txt)}
+.btn{display:inline-block;margin-top:22px;padding:12px 22px;border-radius:10px;font-size:14.5px;font-weight:700;
+background:linear-gradient(120deg,var(--neon),#12e6a0);color:#02160d;box-shadow:0 10px 30px rgba(61,255,162,.22)}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--txt);border:1px solid rgba(255,255,255,.16);margin-left:10px;box-shadow:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(255,255,255,.025)}
+.card .top{display:flex;align-items:center;gap:14px}
+.card img{width:64px;height:64px;border-radius:13px;object-fit:cover;display:block}
+.card h3{font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--neon);border:1px solid rgba(61,255,162,.4);border-radius:4px;padding:1px 5px}
+.card.blue h3 i{color:var(--cyan);border-color:rgba(37,208,232,.4)}
+.card .role{font-family:var(--mono);font-size:11.5px;color:var(--dim2);margin-top:4px;letter-spacing:.06em}
+.card p{font-size:13.6px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tags span{font-family:var(--mono);font-size:10.8px;color:var(--neon);border:1px solid rgba(61,255,162,.24);background:rgba(61,255,162,.06);padding:3px 8px;border-radius:5px}
+.card.blue .tags span{color:var(--cyan);border-color:rgba(37,208,232,.26);background:rgba(37,208,232,.07)}
+.facts{list-style:none;margin-top:20px;display:grid;gap:2px}
+.facts li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:13.6px}
+.facts .k{font-family:var(--mono);font-size:11.5px;color:var(--dim2);letter-spacing:.08em}
+.facts .v{color:var(--txt);text-align:right}
+.facts .v em{font-style:normal;color:var(--neon)}
+.doing{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.doing div{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(255,255,255,.02)}
+.doing h4{font-size:15px;margin-bottom:6px}
+.doing p{font-size:13px}
+.doing b{font-family:var(--mono);font-size:11px;color:var(--neon);font-weight:500}
+.contact .facts .v a{color:var(--neon)}
+footer{padding:26px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--dim2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.grid2,.doing{grid-template-columns:1fr}header nav{display:none}.btn.ghost{margin-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <header>
+    <a class='logo' href='/dingliou/'><span class='mark'>◈</span>DingLiou网安</a>
+    <nav><a href='#about'>关于小队</a><a href='#members'>队员</a><a href='#doing'>在折腾什么</a><a href='#contact'>来聊聊</a></nav>
+  </header>
+
+  <section id='hero'>
+    <div class='eyebrow'>2 guys · 1 lab · 0 business plan</div>
+    <h1><b>DingLiou网安</b><br>北财神与陈澈的两人小队</h1>
+    <p class='lead'><b>DingLiou网安</b>（也写作 DingLiou 网安）是 <b>北财神</b> 和 <b>陈澈</b> 两个人凑起来的网络安全小队。白天各忙各的，晚上一起打 CTF、刷靶场、挖洞、写工具，折腾出来的东西都堆在这里。没别的意思，就是好玩。</p>
+    <a class='btn' href='https://zcnp6y6o7eh4.doubao.link/app/app_17mmvyw2rxc'>进入完整互动版 →</a>
+    <a class='btn ghost' href='#members'>认识这俩人</a>
+  </section>
+
+  <section id='about'>
+    <div class='eyebrow'>About / 关于小队</div>
+    <h2>我们是一支自己搭的小队，<em>不是什么公司</em></h2>
+    <p>DingLiou网安 起源于一次临时的比赛组队。2026 年，我们在一个 CTF 群里认识，被拉去凑人数，结果稀里糊涂打进了前几名，赛后谁也没散，队名就这么留下来了。</p>
+    <p>平常的状态是：北财神盯着屏幕找入口，陈澈在旁边翻日志。周末打线上赛，工作日晚上各刷各的靶场，遇到有意思的漏洞就互相甩链接，然后一起复现一遍。这里放的都是自己折腾出来的东西——writeup、小工具、踩坑记录、比赛复盘。</p>
+  </section>
+
+  <section id='members'>
+    <div class='eyebrow'>Members / 队员</div>
+    <h2>就两个人，<em>一个队</em></h2>
+    <div class='grid2'>
+      <div class='card'>
+        <div class='top'>
+          <img src='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UcombGlaEo6gszxcyatc0nEHnZf' alt='北财神 头像'>
+          <div>
+            <h3>北财神 <i>OFFENSE</i></h3>
+            <div class='role'>队员 · 负责往前冲</div>
+          </div>
+        </div>
+        <p>入坑第二年，主攻 Web 和内网。喜欢研究怎么从一个毫不起眼的入口，一路摸到最里面那台机器。打比赛时是队里那个催再上一台的人，平时负责搭靶场和写自动化脚本。</p>
+        <div class='tags'><span>Web 渗透</span><span>内网横向</span><span>域渗透</span><span>C2 折腾</span><span>免杀研究</span></div>
+      </div>
+      <div class='card blue'>
+        <div class='top'>
+          <img src='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y6f0bBxSkoEL7pxYhmcc5IMgnCf' alt='陈澈 头像'>
+          <div>
+            <h3>陈澈 <i>DEFENSE</i></h3>
+            <div class='role'>队员 · 负责看后头</div>
+          </div>
+        </div>
+        <p>队里管防守那个。偏逆向、流量分析和日志取证，习惯了把一件事从头到尾还原清楚。比赛里负责 misc 和取证，赛后负责复盘——写 writeup 比写代码还勤快，口头禅是先看日志。</p>
+        <div class='tags'><span>逆向分析</span><span>日志取证</span><span>流量分析</span><span>代码审计</span><span>赛后复盘</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id='doing'>
+    <div class='eyebrow'>Doing / 在折腾什么</div>
+    <h2>六件一直在做的小事</h2>
+    <div class='doing'>
+      <div><h4>打比赛</h4><p>线上赛基本不落，线下赛能到就到。</p><b>今年 40+ 场</b></div>
+      <div><h4>刷靶场</h4><p>HTB、春秋云镜，还有自己搭的内网环境。</p><b>300+ 台</b></div>
+      <div><h4>复现漏洞</h4><p>每周挑一个公开 CVE，从搭环境到打出 PoC。</p><b>每周一篇</b></div>
+      <div><h4>写小工具</h4><p>扫描器、日志分析脚本、免杀加载器。</p><b>8 个</b></div>
+      <div><h4>写 writeup</h4><p>打完必写，写给自己也给后来人。</p><b>60+ 篇</b></div>
+      <div><h4>带带新人</h4><p>学校社团、朋友的朋友，想学就带。</p><b>来者不拒</b></div>
+    </div>
+    <ul class='facts'>
+      <li><span class='k'>NAME</span><span class='v'>DingLiou网安 · DingLiou 网安</span></li>
+      <li><span class='k'>SINCE</span><span class='v'><em>2026</em> 年春天</span></li>
+      <li><span class='k'>MEMBERS</span><span class='v'>北财神 / 陈澈 · 共 <em>2</em> 人</span></li>
+      <li><span class='k'>FOCUS</span><span class='v'>Web · 内网 · 逆向 · 取证</span></li>
+      <li><span class='k'>STATUS</span><span class='v'><em>两人全天在线</em> · 周末打比赛</span></li>
+    </ul>
+  </section>
+
+  <section id='contact' class='contact'>
+    <div class='eyebrow'>Say hi / 来聊聊</div>
+    <h2>想一起玩，<em>随时敲门</em></h2>
+    <p>打比赛缺人、想换 writeup、发现文里有错、纯粹想吐槽，随便挑一个：</p>
+    <ul class='facts'>
+      <li><span class='k'>QQ 群</span><span class='v'><em>775307758</em> ·《DingLiou 招募群》</span></li>
+      <li><span class='k'>QQ 邮箱</span><span class='v'>1038612897@qq.com</span></li>
+      <li><span class='k'>TT 语音</span><span class='v'><em>319573443</em></span></li>
+      <li><span class='k'>靶场 ID</span><span class='v'>HTB / 春秋云镜 · 队名 DingLiou</span></li>
+      <li><span class='k'>互动版</span><span class='v'><a href='https://zcnp6y6o7eh4.doubao.link/app/app_17mmvyw2rxc'>zcnp6y6o7eh4.doubao.link</a></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>© 2026 DingLiou网安 · 北财神 &amp; 陈澈</span>
+    <span>非商业 · 纯爱好 · 内容仅供学习交流</span>
+  </footer>
+</div>
+</body>
+</html>
